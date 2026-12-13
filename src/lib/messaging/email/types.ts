@@ -5,7 +5,14 @@
 
 export type EmailType = 'transactional' | 'marketing' | 'updates' | 'notifications'
 
-export type EmailProviderName = 'resend' | 'postmark' | 'nodemailer' | 'plunk' | 'custom' | 'log'
+export type EmailProviderName =
+  | 'resend'
+  | 'postmark'
+  | 'nodemailer'
+  | 'plunk'
+  | 'sequenzy'
+  | 'custom'
+  | 'log'
 
 export interface EmailAttachment {
   filename: string
