@@ -22,6 +22,7 @@ import { createResendProvider } from './resend'
 import { createPostmarkProvider } from './postmark'
 import { createNodemailerProvider } from './nodemailer'
 import { createPlunkProvider } from './plunk'
+import { createSequenzyProvider } from './sequenzy'
 import { createCustomProvider, setCustomEmailProvider, clearCustomProvider } from './custom'
 import { createLogProvider } from './log'
 
@@ -34,6 +35,7 @@ const providerFactories: Record<EmailProviderName, () => EmailProvider | null> =
   postmark: createPostmarkProvider,
   nodemailer: createNodemailerProvider,
   plunk: createPlunkProvider,
+  sequenzy: createSequenzyProvider,
   custom: createCustomProvider,
   log: createLogProvider,
 }
@@ -47,6 +49,7 @@ export const providerPreferenceOrder: EmailProviderName[] = [
   'postmark',
   'nodemailer',
   'plunk',
+  'sequenzy',
   'custom',
   'log',
 ]
@@ -109,6 +112,7 @@ export {
   createPostmarkProvider,
   createNodemailerProvider,
   createPlunkProvider,
+  createSequenzyProvider,
   createCustomProvider,
   createLogProvider,
   setCustomEmailProvider,
