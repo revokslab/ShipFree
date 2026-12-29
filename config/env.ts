@@ -8,6 +8,7 @@ export const env = createEnv({
     BETTER_AUTH_SECRET: z.string().default('dev-secret-change-in-production'),
     BETTER_AUTH_URL: z.string().default('http://localhost:3000'),
     BILLING_ENABLED: z.boolean().default(false),
+    BILLING_PROVIDER: z.enum(['stripe', 'polar', 'dodo', 'creem', 'autumn']).optional(),
     EMAIL_VERIFICATION_ENABLED: z.boolean().default(false),
 
     // Optional: Sentry
@@ -58,6 +59,15 @@ export const env = createEnv({
     LEMONSQUEEZY_STORE_ID: z.string().optional(),
     LEMONSQUEEZY_WEBHOOK_SECRET: z.string().optional(),
 
+    // Dodo Payments
+    DODO_API_KEY: z.string().optional(),
+
+    // Creem
+    CREEM_API_KEY: z.string().optional(),
+
+    // Autumn
+    AUTUMN_API_KEY: z.string().optional(),
+
     // Optional: OAuth
     GOOGLE_CLIENT_ID: z.string().optional(),
     GOOGLE_CLIENT_SECRET: z.string().optional(),
@@ -102,6 +112,7 @@ export const env = createEnv({
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
     BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
     BILLING_ENABLED: process.env.BILLING_ENABLED,
+    BILLING_PROVIDER: process.env.BILLING_PROVIDER,
     EMAIL_VERIFICATION_ENABLED: process.env.EMAIL_VERIFICATION_ENABLED,
     SENTRY_DSN: process.env.SENTRY_DSN,
     CLOUDFLARE_ACCOUNT_ID: process.env.CLOUDFLARE_ACCOUNT_ID,
@@ -144,6 +155,9 @@ export const env = createEnv({
     LEMONSQUEEZY_API_KEY: process.env.LEMONSQUEEZY_API_KEY,
     LEMONSQUEEZY_STORE_ID: process.env.LEMONSQUEEZY_STORE_ID,
     LEMONSQUEEZY_WEBHOOK_SECRET: process.env.LEMONSQUEEZY_WEBHOOK_SECRET,
+    DODO_API_KEY: process.env.DODO_API_KEY,
+    CREEM_API_KEY: process.env.CREEM_API_KEY,
+    AUTUMN_API_KEY: process.env.AUTUMN_API_KEY,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_LEMONSQUEEZY_PRODUCT_STARTER_MONTHLY:
       process.env.NEXT_PUBLIC_LEMONSQUEEZY_PRODUCT_STARTER_MONTHLY,
