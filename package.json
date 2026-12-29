@@ -4,9 +4,9 @@
   "private": true,
   "packageManager": "bun@1.2.20",
   "scripts": {
-    "dev": "node api.js && next dev",
+    "dev": "next dev",
     "build": "next build",
-    "start": "node api.js && next start",
+    "start": "next start",
     "format": "biome format --write",
     "typecheck": "tsc --noEmit --pretty",
     "lint": "biome lint",
