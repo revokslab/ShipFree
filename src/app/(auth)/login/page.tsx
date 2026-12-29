@@ -6,6 +6,8 @@ export const dynamic = 'force-dynamic'
 
 export const metadata = generateMetadata({
   title: 'Login | ShipFree',
+  noindex: true,
+  nofollow: true,
 })
 
 export default async function LoginPage() {

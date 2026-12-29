@@ -1,0 +1,36 @@
+---
+title: "Analytics providers"
+description: "Configure PostHog or leave analytics disabled."
+---
+
+# Analytics providers
+
+Set `ANALYTICS_PROVIDER` and keep `NEXT_PUBLIC_ANALYTICS_PROVIDER` in sync. The browser needs the public value to initialize.
+
+---
+
+## None
+
+Leave both provider variables unset or set them to `none`. This is the default.
+
+---
+
+## PostHog
+
+1. Create a PostHog project and copy the project token
+2. Set these values:
+
+```env
+ANALYTICS_PROVIDER=posthog
+NEXT_PUBLIC_ANALYTICS_PROVIDER=posthog
+NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=phc_...
+NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
+```
+
+`NEXT_PUBLIC_POSTHOG_KEY` is accepted as an alias for the project token.
+
+Use `https://eu.i.posthog.com` when your project is in the EU cloud.
+
+<Info>
+  Analytics stays disabled if the provider is `posthog` but no project token is set.
+</Info>

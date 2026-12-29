@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Bricolage_Grotesque } from 'next/font/google'
 
 import '@/app/_styles/globals.css'
 import { QueryProvider } from '@/app/_providers/query-provider'
+import { JsonLd } from '@/components/seo/json-ld'
 import { ToastProvider } from '@/components/ui/toast'
 import { generateMetadata } from '@/lib/seo'
 
@@ -37,10 +38,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang='en'>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${bricolageGrotesque.variable} font-sans antialiased`}
       >
+        <JsonLd />
         <QueryProvider>
           <ToastProvider>{children}</ToastProvider>
           <div className="h-screen w-full fixed top-0 left-0 -z-10  bg-[url('/grain.jpg')] opacity-5" />

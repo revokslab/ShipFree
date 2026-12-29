@@ -187,6 +187,27 @@ export const generateMetadata = (options: SEOOptions = {}): Metadata => {
 }
 
 /**
+ * Public marketing routes that belong in the sitemap.
+ * Private, auth, API, and purchase-flow routes stay out.
+ */
+export const publicSitemapPaths = ['/', '/privacy', '/terms', '/licenses'] as const
+
+/**
+ * App and private routes that crawlers should skip.
+ */
+export const privateCrawlPaths = [
+  '/dashboard',
+  '/api/',
+  '/login',
+  '/register',
+  '/reset-password',
+  '/verify',
+  '/premium-purchase',
+  '/sentry-example-page',
+  '/monitoring',
+] as const
+
+/**
  * Generate JSON-LD structured data for organization
  */
 export const getOrganizationSchema = () => {
@@ -196,9 +217,41 @@ export const getOrganizationSchema = () => {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    logo: getAbsoluteUrl('/logo.png'),
+    logo: getAbsoluteUrl('/image.png'),
     sameAs: ['https://github.com/revokslab', 'https://x.com/codedoesdev'],
   }
+}
+
+/**
+ * Generate JSON-LD structured data for the ShipFree software product
+ */
+export const getSoftwareApplicationSchema = () => {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: siteConfig.name,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: siteConfig.creator,
+      url: siteConfig.url,
+    },
+  }
+}
+
+/**
+ * Combined JSON-LD graph for the root layout
+ */
+export const getSiteJsonLd = () => {
+  return [getSoftwareApplicationSchema(), getOrganizationSchema()]
 }
 
 /**

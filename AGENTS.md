@@ -11,6 +11,7 @@ ShipFree is a production-ready Next.js boilerplate designed to help developers s
 - **Authentication**: Better-Auth with multiple OAuth providers
 - **Payments**: Multi-provider support (Stripe, Polar, Lemon Squeezy, Creem)
 - **Email**: Multi-provider support (Resend, Postmark, Plunk, Nodemailer)
+- **Analytics**: Provider category with PostHog as the first adapter (no-op when unconfigured)
 - **UI**: TailwindCSS 4, BaseUI components, Shadcn-style patterns
 - **Internationalization**: next-intl (i18n) with support for en, es, fr
 - **Monitoring**: Sentry integration
@@ -41,6 +42,7 @@ ShipFree/
 │   ├── config/            # Configuration files
 │   │   ├── env.ts        # Environment variable validation (t3-env)
 │   │   ├── payments.ts   # Payment plans and pricing
+│   │   ├── analytics.ts  # Analytics provider selection
 │   │   ├── branding.ts   # Brand configuration
 │   │   └── feature-flags.ts
 │   ├── database/          # Database schema and connection
@@ -50,6 +52,7 @@ ShipFree/
 │   │   ├── auth/         # Authentication setup
 │   │   ├── payments/     # Payment service and adapters
 │   │   ├── messaging/    # Email service and providers
+│   │   ├── analytics/    # Analytics service and providers
 │   │   ├── storage.ts    # Cloudflare R2 storage client
 │   │   └── utils/        # Utility functions
 │   ├── i18n/              # Internationalization configuration
@@ -185,9 +188,10 @@ ShipFree/
 5. **Authentication**: Use Better-Auth client/server APIs, don't access DB directly
 6. **Payments**: Use payment service, don't call providers directly
 7. **Email**: Use email mailer, don't call providers directly
-8. **Internationalization**: All user-facing text should be translatable
-9. **Error Handling**: Always handle errors gracefully with proper messages
-10. **Type Safety**: Leverage TypeScript, avoid `any` types
+8. **Analytics**: Use `@/lib/analytics`, don't call providers directly. Tracking stays a no-op until `ANALYTICS_PROVIDER` is set
+9. **Internationalization**: All user-facing text should be translatable
+10. **Error Handling**: Always handle errors gracefully with proper messages
+11. **Type Safety**: Leverage TypeScript, avoid `any` types
 
 ## Resources
 
