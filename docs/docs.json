@@ -39,6 +39,9 @@
           "payments/webhooks",
           "email/overview",
           "email/providers",
+          "analytics/overview",
+          "analytics/providers",
+          "seo",
           "storage",
           "monitoring"
         ]

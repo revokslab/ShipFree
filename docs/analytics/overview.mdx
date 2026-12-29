@@ -1,0 +1,34 @@
+---
+title: "Analytics"
+description: "Provider-based analytics that stays off until configured."
+---
+
+# Analytics overview
+
+ShipFree includes a provider-based analytics system. It stays a no-op until you choose a provider and add credentials.
+
+---
+
+## Key files
+
+- `src/config/analytics.ts` selects the active provider
+- `src/lib/analytics` exposes capture, identify, and reset helpers
+- `src/lib/analytics/providers` holds the provider implementations
+- `instrumentation-client.ts` initializes the browser SDK when configured
+
+---
+
+## Default behavior
+
+If `ANALYTICS_PROVIDER` is unset, set to `none`, or missing credentials, every analytics call returns immediately. No third-party script loads.
+
+---
+
+## Usage
+
+```ts
+import { captureEvent, identifyUser } from '@/lib/analytics'
+
+await captureEvent('signup_completed', { distinctId: user.id })
+await identifyUser(user.id, { properties: { plan: 'pro' } })
+```

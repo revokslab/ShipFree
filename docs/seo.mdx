@@ -1,0 +1,29 @@
+---
+title: "SEO"
+description: "Default robots, sitemap, JSON-LD, and llms.txt routes."
+---
+
+# SEO defaults
+
+ShipFree ships crawl defaults that use `NEXT_PUBLIC_APP_URL` instead of a hardcoded host.
+
+---
+
+## Routes
+
+- `/robots.txt` from `src/app/robots.ts`
+- `/sitemap.xml` from `src/app/sitemap.ts`
+- `/llms.txt` from `src/app/llms.txt/route.ts`
+- JSON-LD in the root layout via `src/components/seo/json-ld.tsx`
+
+---
+
+## Public pages
+
+The sitemap includes `/`, `/privacy`, `/terms`, and `/licenses`.
+
+---
+
+## Private pages
+
+Robots rules disallow dashboard, API, auth, purchase, and debug routes. Auth and dashboard pages also send `noindex`.

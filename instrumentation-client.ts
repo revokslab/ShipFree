@@ -3,6 +3,7 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from '@sentry/nextjs'
+import { initAnalyticsClient } from '@/lib/analytics/client'
 
 Sentry.init({
   dsn: 'use_your_own_bro',
@@ -16,5 +17,7 @@ Sentry.init({
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#sendDefaultPii
   sendDefaultPii: true,
 })
+
+void initAnalyticsClient()
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart

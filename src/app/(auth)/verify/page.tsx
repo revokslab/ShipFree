@@ -10,6 +10,8 @@ export const dynamic = 'force-dynamic'
 
 export const metadata = generateMetadata({
   title: 'Verification | ShipFree',
+  noindex: true,
+  nofollow: true,
 })
 
 export default async function VerifyPage() {

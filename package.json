@@ -41,6 +41,8 @@
     "next": "16.1.1",
     "nodemailer": "^7.0.12",
     "postgres": "^3.4.7",
+    "posthog-js": "^1.467.15",
+    "posthog-node": "^6.13.5",
     "postmark": "^4.0.5",
     "react": "19.2.3",
     "react-dom": "19.2.3",

@@ -17,14 +17,16 @@ ShipFree is a production-ready Next.js template that ships the boring parts for 
 - Better-Auth with email OTP and social providers
 - Payments with Stripe, Polar, Lemon Squeezy, and Creem adapters
 - Email delivery with Resend, Postmark, Plunk, SMTP, or a custom provider
+- Analytics with a provider interface and PostHog as the first adapter
 - Cloudflare R2 storage client
 - Sentry instrumentation hooks
+- Default `robots.txt`, `sitemap.xml`, JSON-LD, and `llms.txt`
 
 ## Core design principles
 
 - Server components by default, client components only for interactivity
 - Environment variables are validated in `src/config/env.ts`
-- Adapter-based providers for payments and email
+- Adapter-based providers for payments, email, and analytics
 - Clear route groups for auth, main app, and marketing pages
 
 ## Where to start
